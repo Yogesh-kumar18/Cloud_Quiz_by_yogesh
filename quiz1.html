@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Cloud Quiz Part 1</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 20px;
+        background: #f9f9f9;
+      }
+      .question {
+        margin-bottom: 20px;
+        padding: 15px;
+        background: #fff;
+        border-radius: 8px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      }
+      .options label {
+        display: block;
+        margin: 5px 0;
+        padding: 5px;
+        cursor: pointer;
+      }
+      .correct {
+        color: green;
+        font-weight: bold;
+      }
+      .wrong {
+        color: red;
+        font-weight: bold;
+      }
+      button {
+        margin-top: 10px;
+        padding: 6px 12px;
+        border: none;
+        background: #007bff;
+        color: white;
+        border-radius: 4px;
+        cursor: pointer;
+      }
+      button:hover {
+        background: #0056b3;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>☁️ Cloud Computing Quiz – Part 1 (Q1–Q20)</h2>
+
+    <div id="quiz"></div>
+
+    <script>
+      const questions = [
+        {
+          q: "1. What is the main characteristic of cloud computing?",
+          options: [
+            "Scalability",
+            "Local-only storage",
+            "Manual provisioning",
+            "None of these",
+          ],
+          answer: 0,
+        },
+        {
+          q: "2. Cloud computing provides resources as a:",
+          options: ["Hardware", "Service", "Program", "None"],
+          answer: 1,
+        },
+        {
+          q: "3. Which is NOT a cloud deployment model?",
+          options: ["Public", "Private", "Hybrid", "Virtual"],
+          answer: 3,
+        },
+        {
+          q: "4. In cloud computing, scalability means:",
+          options: [
+            "Expanding resources as needed",
+            "Reducing cost",
+            "Deleting old data",
+            "Encrypting data",
+          ],
+          answer: 0,
+        },
+        {
+          q: "5. Example of SaaS is:",
+          options: ["Google Docs", "AWS EC2", "Microsoft Azure VM", "VMware"],
+          answer: 0,
+        },
+        {
+          q: "6. Which is an example of IaaS?",
+          options: ["AWS EC2", "Gmail", "Google Docs", "Dropbox"],
+          answer: 0,
+        },
+        {
+          q: "7. Which is an example of PaaS?",
+          options: [
+            "AWS Lambda",
+            "Google App Engine",
+            "Microsoft Azure Functions",
+            "All of these",
+          ],
+          answer: 3,
+        },
+        {
+          q: "8. The benefit of cloud is:",
+          options: [
+            "Pay-as-you-go",
+            "Elasticity",
+            "Global access",
+            "All of these",
+          ],
+          answer: 3,
+        },
+        {
+          q: "9. Which of the following is NOT a cloud provider?",
+          options: ["AWS", "Microsoft Azure", "Google Cloud", "Oracle VMBox"],
+          answer: 3,
+        },
+        {
+          q: "10. Virtualization is important in cloud because:",
+          options: [
+            "It encrypts data",
+            "It allows multiple OS on same hardware",
+            "It prevents downtime",
+            "None",
+          ],
+          answer: 1,
+        },
+        {
+          q: "11. SaaS applications are typically delivered over:",
+          options: ["Cloud infrastructure", "USB drive", "LAN", "None"],
+          answer: 0,
+        },
+        {
+          q: "12. PaaS provides:",
+          options: [
+            "Software only",
+            "Hardware only",
+            "Platform for development",
+            "Security only",
+          ],
+          answer: 2,
+        },
+        {
+          q: "13. IaaS provides:",
+          options: [
+            "Only virtual machines",
+            "Network + Storage + VM + OS",
+            "Only security",
+            "None",
+          ],
+          answer: 1,
+        },
+        {
+          q: "14. Which deployment model is used by government organizations for security?",
+          options: ["Public", "Private", "Hybrid", "Community"],
+          answer: 1,
+        },
+        {
+          q: "15. A hybrid cloud means:",
+          options: [
+            "A mix of public and private",
+            "Only local storage",
+            "SaaS + IaaS combined",
+            "None",
+          ],
+          answer: 0,
+        },
+        {
+          q: "16. Community cloud is best for:",
+          options: ["Shared mission", "General public", "Personal use", "None"],
+          answer: 0,
+        },
+        {
+          q: "17. Example of cloud storage service is:",
+          options: ["OneDrive", "Dropbox", "Google Drive", "All of these"],
+          answer: 3,
+        },
+        {
+          q: "18. A characteristic of cloud computing is:",
+          options: [
+            "On-demand self-service",
+            "Measured service",
+            "Resource pooling",
+            "All of these",
+          ],
+          answer: 3,
+        },
+        {
+          q: "19. Multi-tenancy in cloud means:",
+          options: [
+            "Multiple customers share same infrastructure",
+            "Only one customer uses infrastructure",
+            "Cloud is locked to one tenant",
+            "None",
+          ],
+          answer: 0,
+        },
+        {
+          q: "20. Which of the following is a disadvantage of cloud computing?",
+          options: [
+            "Security issues",
+            "Vendor lock-in",
+            "Downtime dependency",
+            "All of these",
+          ],
+          answer: 3,
+        },
+        {
+          q: "21. Which layer of cloud computing provides the hardware resources?",
+          options: ["SaaS", "PaaS", "IaaS", "DaaS"],
+          answer: 2,
+        },
+        {
+          q: "22. Which cloud model provides maximum control to the user?",
+          options: ["SaaS", "PaaS", "IaaS", "Public Cloud"],
+          answer: 2,
+        },
+        {
+          q: "23. Which is NOT a benefit of cloud?",
+          options: [
+            "Scalability",
+            "Pay-as-you-go",
+            "Automatic backup",
+            "100% guaranteed uptime",
+          ],
+          answer: 3,
+        },
+        {
+          q: "24. Which company offers Amazon Web Services?",
+          options: ["Microsoft", "Google", "Amazon", "Oracle"],
+          answer: 2,
+        },
+        {
+          q: "25. Which of the following is true about cloud elasticity?",
+          options: [
+            "Add or remove resources based on demand",
+            "Resources are fixed",
+            "Only storage can scale",
+            "None",
+          ],
+          answer: 0,
+        },
+        {
+          q: "26. Google App Engine is an example of:",
+          options: ["SaaS", "PaaS", "IaaS", "None"],
+          answer: 1,
+        },
+        {
+          q: "27. Which is NOT a service of AWS?",
+          options: ["EC2", "S3", "Lambda", "MS Word"],
+          answer: 3,
+        },
+        {
+          q: "28. Azure Functions is an example of:",
+          options: [
+            "Serverless computing",
+            "Traditional hosting",
+            "SaaS",
+            "IaaS",
+          ],
+          answer: 0,
+        },
+        {
+          q: "29. Which cloud service is best for hosting a website quickly?",
+          options: ["IaaS", "SaaS", "PaaS", "None"],
+          answer: 2,
+        },
+        {
+          q: "30. Cloud computing is based on which technology?",
+          options: [
+            "Virtualization",
+            "Parallel computing",
+            "Distributed computing",
+            "All of these",
+          ],
+          answer: 3,
+        },
+        {
+          q: "31. Which AWS service is used for storage?",
+          options: ["EC2", "S3", "RDS", "Lambda"],
+          answer: 1,
+        },
+        {
+          q: "32. Which cloud provider offers GCP?",
+          options: ["Amazon", "Google", "Microsoft", "IBM"],
+          answer: 1,
+        },
+        {
+          q: "33. What is the full form of SLA?",
+          options: [
+            "Service Level Agreement",
+            "System Level Architecture",
+            "Software License Agreement",
+            "Server Lease Agreement",
+          ],
+          answer: 0,
+        },
+        {
+          q: "34. Which cloud model reduces CAPEX (capital expenditure)?",
+          options: ["On-premises", "Cloud", "LAN", "WAN"],
+          answer: 1,
+        },
+        {
+          q: "35. Which of the following ensures data availability in cloud?",
+          options: ["Replication", "Compression", "Encryption", "Firewall"],
+          answer: 0,
+        },
+        {
+          q: "36. Which cloud type allows pay-as-you-go pricing?",
+          options: ["Public", "Private", "Hybrid", "All of these"],
+          answer: 0,
+        },
+        {
+          q: "37. Which one is a security concern in cloud?",
+          options: [
+            "Data breaches",
+            "Insider threats",
+            "Account hijacking",
+            "All of these",
+          ],
+          answer: 3,
+        },
+        {
+          q: "38. Which is a database service in cloud?",
+          options: [
+            "AWS RDS",
+            "Google Cloud SQL",
+            "Azure SQL Database",
+            "All of these",
+          ],
+          answer: 3,
+        },
+        {
+          q: "39. Which layer of cloud ensures communication between hardware and apps?",
+          options: ["Application", "Platform", "Infrastructure", "Middleware"],
+          answer: 2,
+        },
+        {
+          q: "40. Cloud providers usually charge based on:",
+          options: [
+            "Flat fee only",
+            "Usage (compute/storage/network)",
+            "Software license only",
+            "Monthly subscription only",
+          ],
+          answer: 1,
+        },
+        {
+          q: "41. Which service in AWS is used for object storage?",
+          options: ["EBS", "S3", "RDS", "Lambda"],
+          answer: 1,
+        },
+        {
+          q: "42. Which is an example of cloud database service?",
+          options: [
+            "Amazon RDS",
+            "Google BigQuery",
+            "Azure Cosmos DB",
+            "All of these",
+          ],
+          answer: 3,
+        },
+        {
+          q: "43. Which service is best for serverless computing?",
+          options: [
+            "AWS Lambda",
+            "Azure Functions",
+            "Google Cloud Functions",
+            "All of these",
+          ],
+          answer: 3,
+        },
+        {
+          q: "44. Which of the following is true about Public Cloud?",
+          options: [
+            "Resources are shared",
+            "Owned by third party",
+            "Pay-as-you-go",
+            "All of these",
+          ],
+          answer: 3,
+        },
+        {
+          q: "45. Which is NOT a cloud deployment type?",
+          options: ["Public", "Private", "Hybrid", "Internal"],
+          answer: 3,
+        },
+        {
+          q: "46. Cloud computing is also known as:",
+          options: [
+            "On-demand computing",
+            "Virtual computing",
+            "Utility computing",
+            "All of these",
+          ],
+          answer: 3,
+        },
+        {
+          q: "47. Which one is an advantage of virtualization in cloud?",
+          options: [
+            "Better resource utilization",
+            "Isolation of apps",
+            "Flexibility",
+            "All of these",
+          ],
+          answer: 3,
+        },
+        {
+          q: "48. Cloud load balancing is used for:",
+          options: [
+            "Distributing traffic",
+            "Encrypting data",
+            "Storing backups",
+            "Scaling down resources",
+          ],
+          answer: 0,
+        },
+        {
+          q: "49. Which service is used for monitoring in AWS?",
+          options: ["CloudWatch", "S3", "EC2", "IAM"],
+          answer: 0,
+        },
+        {
+          q: "50. In SaaS, who manages the infrastructure?",
+          options: ["Customer", "Vendor", "Third-party auditor", "None"],
+          answer: 1,
+        },
+        {
+          q: "51. Which feature allows scaling up and down automatically?",
+          options: [
+            "Auto-scaling",
+            "Replication",
+            "Virtualization",
+            "Load Balancing",
+          ],
+          answer: 0,
+        },
+        {
+          q: "52. Which is a compute service in cloud?",
+          options: ["EC2", "Lambda", "VMs", "All of these"],
+          answer: 3,
+        },
+        {
+          q: "53. Which type of cloud is most cost-effective for startups?",
+          options: ["Private", "Public", "Hybrid", "Community"],
+          answer: 1,
+        },
+        {
+          q: "54. Which AWS service is used for identity management?",
+          options: ["S3", "EC2", "IAM", "RDS"],
+          answer: 2,
+        },
+        {
+          q: "55. Which factor helps in disaster recovery in cloud?",
+          options: ["Data replication", "Auto-scaling", "VPN", "Encryption"],
+          answer: 0,
+        },
+        {
+          q: "56. Which is an example of SaaS for email?",
+          options: ["Gmail", "Outlook.com", "Yahoo Mail", "All of these"],
+          answer: 3,
+        },
+        {
+          q: "57. Which one is NOT an essential characteristic of cloud?",
+          options: [
+            "On-demand service",
+            "Resource pooling",
+            "Measured service",
+            "Fixed cost billing",
+          ],
+          answer: 3,
+        },
+        {
+          q: "58. Cloud computing reduces which type of cost?",
+          options: ["CAPEX", "OPEX", "Both", "None"],
+          answer: 0,
+        },
+        {
+          q: "59. Which is a challenge of cloud?",
+          options: [
+            "Data security",
+            "Vendor lock-in",
+            "Compliance",
+            "All of these",
+          ],
+          answer: 3,
+        },
+        {
+          q: "60. Which of the following is a PaaS offering?",
+          options: [
+            "AWS Elastic Beanstalk",
+            "Azure App Service",
+            "Google App Engine",
+            "All of these",
+          ],
+          answer: 3,
+        },
+        {
+          q: "61. Which service in AWS is used for content delivery?",
+          options: ["CloudFront", "S3", "IAM", "EBS"],
+          answer: 0,
+        },
+        {
+          q: "62. Which Azure service is used for serverless functions?",
+          options: [
+            "Azure VMs",
+            "Azure Functions",
+            "Azure Blob Storage",
+            "Azure Monitor",
+          ],
+          answer: 1,
+        },
+        {
+          q: "63. Which of the following is NOT an example of SaaS?",
+          options: ["Dropbox", "Gmail", "Salesforce", "VirtualBox"],
+          answer: 3,
+        },
+        {
+          q: "64. Which technology underpins most cloud services?",
+          options: ["Virtualization", "Blockchain", "AI", "Quantum Computing"],
+          answer: 0,
+        },
+        {
+          q: "65. Which AWS service is used for relational databases?",
+          options: ["DynamoDB", "S3", "RDS", "Lambda"],
+          answer: 2,
+        },
+        {
+          q: "66. Which cloud provider offers the BigQuery service?",
+          options: ["AWS", "Google Cloud", "Microsoft Azure", "Oracle"],
+          answer: 1,
+        },
+        {
+          q: "67. Which is the first step in cloud migration?",
+          options: [
+            "Decommissioning servers",
+            "Assessment & planning",
+            "Data replication",
+            "Scaling up resources",
+          ],
+          answer: 1,
+        },
+        {
+          q: "68. Which cloud concept refers to paying only for what you use?",
+          options: [
+            "Elasticity",
+            "On-demand self-service",
+            "Utility pricing",
+            "Virtualization",
+          ],
+          answer: 2,
+        },
+        {
+          q: "69. Which AWS service is used for serverless container orchestration?",
+          options: ["ECS Fargate", "CloudWatch", "IAM", "EBS"],
+          answer: 0,
+        },
+        {
+          q: "70. Which one is a cloud storage service by Microsoft?",
+          options: ["OneDrive", "Dropbox", "iCloud", "Google Drive"],
+          answer: 0,
+        },
+        {
+          q: "71. Which of the following is a cloud-native database?",
+          options: ["Aurora", "MongoDB Atlas", "Cosmos DB", "All of these"],
+          answer: 3,
+        },
+        {
+          q: "72. Which feature allows cloud providers to share resources securely among users?",
+          options: ["Multi-tenancy", "Encryption", "Replication", "Firewall"],
+          answer: 0,
+        },
+        {
+          q: "73. Which cloud deployment model offers the highest security?",
+          options: [
+            "Public Cloud",
+            "Private Cloud",
+            "Hybrid Cloud",
+            "Community Cloud",
+          ],
+          answer: 1,
+        },
+        {
+          q: "74. Which Google Cloud service is used for ML models?",
+          options: [
+            "BigQuery",
+            "Cloud ML Engine",
+            "Cloud Functions",
+            "Cloud Storage",
+          ],
+          answer: 1,
+        },
+        {
+          q: "75. Which AWS service is used for DNS management?",
+          options: ["Route 53", "CloudFront", "S3", "EC2"],
+          answer: 0,
+        },
+        {
+          q: "76. Which term describes scaling without manual intervention?",
+          options: [
+            "Dynamic scaling",
+            "Vertical scaling",
+            "Manual scaling",
+            "Auto-scaling",
+          ],
+          answer: 3,
+        },
+        {
+          q: "77. Which is an example of PaaS from Microsoft?",
+          options: [
+            "Azure App Service",
+            "Azure Functions",
+            "Azure SQL Database",
+            "All of these",
+          ],
+          answer: 3,
+        },
+        {
+          q: "78. Which AWS service is used for NoSQL databases?",
+          options: ["Aurora", "RDS", "DynamoDB", "Redshift"],
+          answer: 2,
+        },
+        {
+          q: "79. Which factor is critical for cloud disaster recovery?",
+          options: [
+            "Recovery Time Objective (RTO)",
+            "Low latency",
+            "Encryption",
+            "Multi-tenancy",
+          ],
+          answer: 0,
+        },
+        {
+          q: "80. Which of the following cloud types is suitable for regulated industries (e.g., banking)?",
+          options: ["Public", "Private", "Community", "Hybrid"],
+          answer: 2,
+        },
+        {
+          q: "81. Which AWS service is used for monitoring resources?",
+          options: ["CloudTrail", "CloudWatch", "Inspector", "Config"],
+          answer: 1,
+        },
+        {
+          q: "82. Which Azure service provides distributed caching?",
+          options: [
+            "Azure Redis Cache",
+            "Azure Blob",
+            "Azure Functions",
+            "Azure Monitor",
+          ],
+          answer: 0,
+        },
+        {
+          q: "83. Which of the following is an Infrastructure as Code tool?",
+          options: ["Terraform", "Jenkins", "Docker", "Kubernetes"],
+          answer: 0,
+        },
+        {
+          q: "84. What is the main advantage of edge computing?",
+          options: [
+            "High cost",
+            "Centralized control",
+            "Reduced latency",
+            "More storage",
+          ],
+          answer: 2,
+        },
+        {
+          q: "85. Which Google Cloud service is used for object storage?",
+          options: [
+            "BigQuery",
+            "Cloud Functions",
+            "Cloud Storage",
+            "App Engine",
+          ],
+          answer: 2,
+        },
+        {
+          q: "86. What does CDN stand for?",
+          options: [
+            "Cloud Data Network",
+            "Content Delivery Network",
+            "Central Data Node",
+            "Cloud Distribution Node",
+          ],
+          answer: 1,
+        },
+        {
+          q: "87. Which AWS service is used for data warehousing?",
+          options: ["Redshift", "RDS", "S3", "DynamoDB"],
+          answer: 0,
+        },
+        {
+          q: "88. Which cloud model best fits collaboration among multiple organizations?",
+          options: ["Public", "Private", "Community", "Hybrid"],
+          answer: 2,
+        },
+        {
+          q: "89. Which is NOT a benefit of cloud computing?",
+          options: [
+            "Elasticity",
+            "Scalability",
+            "Vendor lock-in",
+            "Pay-as-you-go",
+          ],
+          answer: 2,
+        },
+        {
+          q: "90. Which service is used for identity management in AWS?",
+          options: ["IAM", "RDS", "VPC", "EBS"],
+          answer: 0,
+        },
+        {
+          q: "91. Which Azure service is used for relational databases?",
+          options: [
+            "Cosmos DB",
+            "Azure SQL Database",
+            "Blob Storage",
+            "Functions",
+          ],
+          answer: 1,
+        },
+        {
+          q: "92. Which of these is a container orchestration platform?",
+          options: ["Kubernetes", "Docker", "Terraform", "Chef"],
+          answer: 0,
+        },
+        {
+          q: "93. Which AWS service provides event-driven compute?",
+          options: ["EC2", "Lambda", "Elastic Beanstalk", "S3"],
+          answer: 1,
+        },
+        {
+          q: "94. Which is a cloud-native logging service?",
+          options: ["CloudWatch Logs", "Syslog", "Event Viewer", "Nagios"],
+          answer: 0,
+        },
+        {
+          q: "95. Which type of scaling adds more servers to handle load?",
+          options: [
+            "Vertical Scaling",
+            "Horizontal Scaling",
+            "Diagonal Scaling",
+            "Auto-scaling",
+          ],
+          answer: 1,
+        },
+        {
+          q: "96. Which is the Google Cloud’s managed Kubernetes service?",
+          options: ["GCE", "GKE", "Cloud Run", "App Engine"],
+          answer: 1,
+        },
+        {
+          q: "97. What is the main purpose of SLAs in cloud computing?",
+          options: [
+            "To define security policies",
+            "To provide legal contracts",
+            "To specify service guarantees",
+            "To determine cloud costs",
+          ],
+          answer: 2,
+        },
+        {
+          q: "98. Which cloud deployment model provides both on-premises and cloud services?",
+          options: ["Private", "Public", "Hybrid", "Community"],
+          answer: 2,
+        },
+        {
+          q: "99. Which AWS service is used for backup and archival?",
+          options: ["EBS", "S3 Glacier", "RDS", "CloudFront"],
+          answer: 1,
+        },
+        {
+          q: "100. Which cloud principle is key to DevOps automation?",
+          options: [
+            "Manual provisioning",
+            "Infrastructure as Code",
+            "Centralized hosting",
+            "Outsourcing",
+          ],
+          answer: 1,
+        },
+      ];
+
+      const quizContainer = document.getElementById("quiz");
+
+      questions.forEach((item, index) => {
+        const div = document.createElement("div");
+        div.className = "question";
+        div.innerHTML = `<p>${item.q}</p>`;
+
+        const optionsDiv = document.createElement("div");
+        optionsDiv.className = "options";
+
+        item.options.forEach((opt, i) => {
+          const label = document.createElement("label");
+          const input = document.createElement("input");
+          input.type = "radio";
+          input.name = "q" + index;
+          input.value = i;
+          label.appendChild(input);
+          label.appendChild(document.createTextNode(" " + opt));
+          optionsDiv.appendChild(label);
+        });
+
+        const btn = document.createElement("button");
+        btn.textContent = "Check Answer";
+        const result = document.createElement("div");
+
+        btn.onclick = () => {
+          const selected = div.querySelector("input[type=radio]:checked");
+          if (!selected) {
+            result.innerHTML =
+              "<span class='wrong'>Please select an option!</span>";
+            return;
+          }
+          if (parseInt(selected.value) === item.answer) {
+            result.innerHTML = "<span class='correct'>✅ Correct!</span>";
+          } else {
+            result.innerHTML = `<span class='wrong'>❌ Wrong! Correct Answer: ${
+              item.options[item.answer]
+            }</span>`;
+          }
+        };
+
+        div.appendChild(optionsDiv);
+        div.appendChild(btn);
+        div.appendChild(result);
+        quizContainer.appendChild(div);
+      });
+    </script>
+  </body>
+</html>
